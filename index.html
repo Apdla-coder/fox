@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>فوكس بيزنيس | نظام تحصيل الاشتراكات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Cairo:wght@700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+
+<!-- Home screen / PWA icon support -->
+<meta name="theme-color" content="#0f1512">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="فوكس بيزنيس">
+<link rel="apple-touch-icon" href="data:image/png;base64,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nnn5pZ8IPUWyavXq0CMUkAIADuj4Y4/7u5tvLZXCB8WSpUtDj1BA4X+uQD6detLJ3//Wd0aOHBl6kGTFqpUBP4yswEK+uzeQTzU1NZ/42MevvfKqnHwI17O//W3oEYpJAQB7mTNr9hevv2H2e94TepB3PffC86FHKCYFACRJktTU1Lz39N+55KNzz37vmaFn2ddzz9sBVIQCgKjV19fPmTX7/HPPe//v/d6hhxwaepwePD//xY2bNoWeopgUABTfkCFD6urq6mprR40aNW7suIPHjZs8efK0o46acfSM42bOHDo01znws/vnhR6hsHL9g4eYXTr34kvnXhx6isCampoe+tXDoacoLI+BAvn10MO/9DkwlaMAgPz60U/vDT1CkSkAIKd++civlix9KfQURaYAgDzq6Oi441v/HHqKglMAQB792/3z3lyxIvQUBacAgNxpbGz85ne/E3qK4lMAQO589bZbN2zcGHqK4lMAQL7c/+8P/McvHgo9RRQUAJAjq1avvuVvvxZ6ilgoACAvGhsbP/vFz+9sago9SCwUAJALLS0tV33uM8teeTn0IBFRAEB4bW1t133hhhfmzw89SFwUABBYa2vrDV+68YmnfhN6kOh4N1AgpLc3b772husXLFoYepAYKQAgmJeWLbv2hs+tW78+9CCRcgQEhPHgQ/95yRWXSf+A7ACArG3bvv3mv73Nq72CUwBAdjo7O+c9+MA/3vn1zVs2h54FBQBk5bcvvnD7nV9fsHhR6EF4hwIAKm7+wgXf/l/f86Bn3igAoFJ279796OOP/eCeu73CK58UAJC+latWzXvwgZ/9fJ53dc4zBQCkZtXq1Y889uh//OIXi19aEnoW+qYAgEFpamp6YcH8p5979rEnnnj9zTdCj0M/KACgfzo7O9esXbP4pZcWLF60YOHCJcuWtre3hx6KgVAAQG/a2trWrlu3YtXKFStXvrHizeWvvfrK8uWNO3eGnosUKACISGdnZ8f/19ra2rJr165du5pbWnbubNzR2Lhjx45t27dv2brl7c2b3968ecPGDevWr9+4aVNnZ2fowamImnGTDknlC9WPbkjl6wDQp5ZtjYP/It4MDiBSCgAgUgoAIFIKACBSCgAgUgoAIFIKACBSCgAgUgoAIFIKACBSCgAgUgoAIFIKACBSCgAgUgoAIFIKACBSCgAgUgoAIFIKACBSCgAgUgoAIFIKACBSCgAgUgoAIFIKACBSCgAgUgoAIFIKACBSCgAgUgoAIFIKACBSCgAgUgoAIFIKACBSCgAgUgoAIFIKACBSCgAgUgoAIFIKACBSCgAgUgoAIFIKACBSCgAgUgoAIFIKACBSCgAgUgoAIFIKACBSCgAgUgoAIFIKACBSCgAgUgoAIFIKACBSCgAgUgoAIFIKACBSCgAgUgoAIFIKACBSCgAgUgoAIFIKACBSCgAgUgoAIFIKACBSCgAgUgoAIFIKACBSCgAgUgoAIFIKACBSCgAgUgoAIFIKACBSCgAgUgoAIFIKACBSCgAgUgoAIFKpFUDLtsa0vhQAvUgrb+0AACKlAAAipQAAIqUAACKlAAAipQAAIpVmAXgSFKDSUkxaOwCASCkAgEgpAIBIKQCASKVcAO4DA1ROuhlrBwAQqdLutvbQMwAQQPo7AKdAAJWQero6AgKIlAIAiJQCAIhURQrAbQCAdFUiV+0AACJVqQKwCQBIS4UStZQkiZcCAMRmd1u7IyCASFWwAJwCAQxe5bLUDgAgUpUtAJsAgMGoaIq+UwDuAwPEoyvzHQEBRKriBeAUCGBgKp2fdgAAkXq3ACp3G8AmAKC/Kpec3WlvBwAQqYwKwCYAoHzZZOZeBeBhUIBi2zPnszsCsgkAKEdmaZnpPQAdANC7LHNy3wJwCgRQVPskfNZPAdkEABxIxgkZ4DFQHQCwv+yzsYcCcAoEUDz7Z3uYF4LZBADsKUgq9lwAGWwCdABAlwzysMdU91YQAJEKWQA2AQABk/CABZDNrWAdAMQsmww8UJ6HPwLSAUCcgqdfbwXgeVCAatdLkoffASQ5qEGAjOUh9/oogMw2AXn4XgBkI7PE6z3Dc7ED6KIDgBjkJ+v6LoAs7wTk5/sCUAlZplyf6Z2jHUAXHQAUVd7yrawCyPhxoLx9jwAGL+NkKye3c7cD6KIDgCLJZ6aVWwDZvyYgn98vgP7KPs3KTOx+7AB0AEB/5Tb9k9weAXXTAUD1ynmC9a8Agrw5RM6/gwA9CpJd/UrpvO8AuugAoLpURWr1uwBCvUNcVXw3AZJwedXffB46sDWG1A7kLw5S1/e0fnRD9ksDlCPgpeoArs4HeAQU8J2ibQWAfKqu9E+q5R7APnQAkDfVmEsDP8kJdRDUxXEQkBPBo3/ARzKD2gEE/8iw4N93IHLBU2gwOTzYS/iw+4DEVgAIJHj0J4O+Cq/KewD7y8NPAohHMTInhYv34JuALrYCQAbyE/2DP4RPZwcQ/GZAt/z8bIDiyU/CpJK6qV2552QfkNgKABWQn+hP0rvmTjOy89MBiRoAUpKr6E9SPXFJOa9z1QGJGgAGIW/Rn6R93p5+WOetA5I9foqaAOhTDnO/S+p3WyuS1DnsgC42BEAvchv9SWWetalUTOe2AxIbAmBvec79LhV60rKCGZ3nDuhiQwCRy3/0J5V8zr6yAZ3/Dkj2/hegDKDwqiL0u1X0VVYVT+eq6IBuToegqKor97tU+jW2WURzdXVAl33+regDqDrVmPh7yuAdFjLK5WrsgD31+C9JK0BOVHvW7y+b99fJLpSrvQP2V7x/c0AeZPbuapm+HXR+3jMOIJ+yzMmsL8m7/tsKthUAGLzsL5HDfCCMrQDAnoKkYrBPBNMBAF1C5WHIoxjHQUDkwl4Kh/9MYFsBIE7B0y98ASQ5+C4AZCwPuZeX4xfHQUAk8hD9XfIVuGoAKLD8RH+XXBwB7SNv3yOAwcthsuX0WttWACiMHEZ/l1wnrBoAqlpuo79LFWSrGgCqTs6jv0vVpKoaAKpCVUR/lyrLUzUA5FYVRX+XqkzS7u+yJgCCq7rc71bdAWpDAARUvdHfpQjRaUMAZKnac79boRJTEwCVU5jc71bMoNQEQFqKl/vdCp6Pe/7klAFQpgKH/p4iysR9fqL6AOgWSeLv4/8BhxiPfd037l4AAAAASUVORK5CYII=">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAIAAAB7GkOtAAAaq0lEQVR4nO3deXRd1X0v8KNrS5aNPGPABmNsbAzExswljKVp0jZ9K+EV1msTE0JDoGEIIeGRpJDVJC2wSCdKSDOs5OWRF8pLUtJgAm1JCKEMYQrgERvM5AHPeJQlWZKl94d4woMsXUnnnn3u2Z/PX4kH7R+S1/d79j7n3lszesK4hD0MqR0aegTIzuxvXBx6BIKJN+wEPUj/yEUUghIf9iT9KXgmCn3okfQnKWoByH3ohfSnS6GCUu5Dn6Q/3YqQmHIfyiT92VN1R6foh/JJf/ZRlQEq96G/pD/7q7IkFf0wANKfHlVNnop+gHRVQaqKfhgMl/8cSK6zVfTDIEl/epHThBX9MHjSn96VQg/QA+kPgyf96VO+olb0QyqkP+XIS+CKfoCM5eIISPpDilz+U6bwBSD9IUXSn/KFDF/RD+mS/vRLsB2A9AcIK0wBSH9Inct/+ivrIBb9UAnSnwHIdAcg/aESpD8Dk10iFy/960c3hB4BYOAyCuVqT39ZT27NuOWC0CNQrbLI5WpMf4lPVZD+DEbFo7m60l/uA/GobDpXRfoLfaqUy38GqYIBnf/0F/1AzCqV0XlOf7lPAbj8Z/AqEtO5TX/RTzFIf1KRflLnMP3lPsD+Ug7rvKW/6Kd4XP6TljTzOlfpL/oBepdaZOcn/UU/BebynxSl82Zw0h8yIP1JVwrBnZP0F/0A/RL+M4FTIf0pPJf/pG6wF+/BL/9FP8DADGoHIP0hGy7/qYSBJ3jY9Bf9AINUlfcApD9RcflPhQywAAJe/kt/gFQMJMdDpb/oJ0Iu/6mcfu8ApD9AMVTHPQDpT5xc/lNR/SuAIJf/0h+gEvK+A5D+ABXSjwLI/vJf+hMz5z9UWrkFIP0BCianR0DSn8i5/CcDZRVAxpf/0h8gA7nbAUh/cPlPNvougCwv/6U/QGZytAOQ/gBZ6qMAMrv8l/7QxfkPmcnFDkD6A2SvtwII/oFfAFRO+B2Ay3/o5vyHLB2wALK5/Jf+AKGE3AFIf4CAwh8BAV2c/5Cxngsgg/Mfl/8AYYXZAUh/gOB6KABPf0L2nP+QvQA7AJf/AHmQdQFIf4Cc2LcAnP9A9pz/EESmOwCX/wD5kV0BSH+AXNmrAJz/AMQjox2Ay384EDcACMVbQQBE6t0CqNz5j8t/gByyAwCIVMULwOU/9MINAAKyAwCI1DsF4AFQgNhUdgfg/AcgtxwBAUSqggXg8h965w4wYdkBAESqlLgDDBClSu0AnP8A5JwjIIBIVaQAXP4D5J8dAIThESCCUwAAkVIAAJFKvwDcAACoCiUvAgCIkyMggEilXADOfwCqhR0AQKQUAECkFAAE4FVg5IECAIhUmgXgDjBAFbEDAIiUAgCIlAIAiJQCAIiUAgCIlAIAiFRqBeAZUIDqYgcAECkFABApBQAQKQUAECkFABApBQAQKQUAECkFABApBQAQKQUAECkFABApBQAQKQUAECkFABApBQAQKQUAASy/6b7QI4ACAIiVAgCIlAIAiJQCAIiUAgCIlAIAiJQCAIiUAgCIlAKAMLwWjOAUAECkFABApBQAQKQUAECkFABApBQABONBIMJSAACRUgAAkVIAAJFSAACRUgAQkvvABKQAACKlAAAipQAAIqUAIDC3AQhFAQBESgEAREoBAERKAUB4bgMQhAIAiJQCAIiUAoBccApE9hQAQKQUAECkFADkhVMgMqYAACKlAAAipQAgR5wCkSUFABApBQAQKQUA+eIUiMwoAIBIKQCASCkAyB2nQGRDAQBEamjoAQruJ//n7uOPPS70FAXx8vJXLpz7kYwXreqfYEdnZ0dnR2fSubuzo61jd2tHe3tH+67d7S27W5vbdzXvbt3Z3rKjtXlHW9OOtuYtrY1bdjVu3rVjW+vOjs7O0LOTBQUAhVWqqSnVDEmSpDZJ6oeU+7d2d3Zsatm+oXnr+uYta5o2v7Vz06qdm9Y3b9EKxaMAgL0MqSkdOnzMocPHzE6O6v7F1o72N3esf2PHule3r126ddWanZu0QQEoAKBvdaWhx4w+/JjRh/9BkiRJ0tjW/NLWlQvefmPB5tff2vl24OEYKAUA9FtD7fDTJ8w8fcLMJEnWNW95ZsPLT29Y9vLWVbYF1UUBAINy2PCxH55yxoennLGxZdt/rV30yJoFa5s2hx6KsigAIB0T6kdfNPXsC6eeveDt1x9c9ezzG5fbEOScAgDSVJMkJ46fduL4aSsaN/z0jSefWLdYDeSWF4IBFTGl4ZDPzf7v/3DG5XPGTQ09Cz1TAEAFTR152FdOufiGEy4cO6wh9CzsSwEAFXfmocd//b1XnjphRuhB2IsCALLQUFt/44l/Nnf6+TU1NaFn4R0KAMhITZJcNPXsr5w8d1TtiNCzkCQKAMjYCeOm/vWpHxtZOzz0ICgAIHNTGg756ikXN+iA0BQAEMDUkYd99eS5Bw2tDz1I1BQAEMa0UROvm3VB6CmipgCAYE6dMONDU84IPUW8FAAQ0iUz3jdj9KTQU0RKAQAhDakpXT/7T2pLZX9iGelRAEBghw4f+8HJp4WeIkYKAAjvoqnnNNR6IihrCgAIr6G2/qKp54SeIjoKAMiFD04+zcuDM6YAgFyoLQ05b+Ls0FPERQEAefH7h58UeoS4KAAgL6Y0HDJ9lNcEZEcBADnyu5NOCD1CRHwoPOTUXf9y99/fcXuZf3jGLRf0+Os1STK0NLSuNLShdvjYYQdNqB9zZMOEaSMPO3bM5BFDh6U2a3p8gHCWFAAUwfKb7uuxAzqTpK2jva2jfWd7y/rmLcuS1V2/XqqpOX7MkeccNuvcibPqh9RlOmuvjjjo4DF1DVtbG0MPEgVHQFAQy2+6r/w/3NHZuXjLim8tffDyx+/40Wv/1drRXrG5+m32uKNCjxALO4DC6tcBAtFqbGv58euPPbJmwXWzLjh+7JGhx0mSJJk9bsrj6xaHniIKdgBQHP3aBOxpY8u2v3r+hw+tfiHVcQbo6JETQ48QCwUAhTLgDtjd2fHtpQ8+tPr5VMcZiMNGjAs9QiwUABTNgDsgSZLvLvvPxVtWpDfLQIwYOmxU3YiwM0RCAQDv2t3ZceeS+3ftbgs7xiSbgEwoACigwWwCNjRvvX/F0+nNMhAThyuALCgAKKbBdMADq55tC/pg6OhhBwVcPR4KAAprwB2wvbXphU2vpTpL/+TqtWkFpgCgyAbcAc9sfDnVQfpn2JDagKvHQwFAwQ2sA5ZtXZX2IP1gB5ANBQD0YG3T5pZwzwLV2wFkQgFA8Q1sE7CheWvKc5SttuRdarKgACAKA+iAHW1NFRikLGGfQYqHAoBY9LcDAh4BtXXsDrV0VBQARKRfHVBTsTH61NzeGm7xiCgAiEv5HRDwWcxtPhAmEwoAolNmB4ysHV7hQQ5oS+vOUEtHRQFAjMrpgEOGj6n4HAewvnlLqKWjogAgUr13wKHDxwR8Ndbqxk2hlo6KAoB49dIBM0cfkeEge9nWunN7uCdQo6IAIGoH6oDTD5mZ7SDvennb6lBLx0YBQOz274CDhtafcvCMELMkSZIs3RLybYiiogCAfTvgDyefEvDdeBZsfiPU0rFRAECS7NEBY+oa/uSos0KNsaF56xs71oVaPTbecQl4x/Kb7qupqfn+A/eMGDos1AxPbVgWaukI2QEA77r2yqtPm3BMwAEefuvFgKvHxg4ASJIkqamp+cxV13zy45cGnGHJlpWrd3oFQHYUAJCMHzfu5r/6yjlnBjv67/KzN58MO0BsFABEbcSIEX964UV/8YlPNhx0UNhJXt2+5vlNr4adITYKAGJUKpVOmDX7jz7wgQ/90R+PHDky9DhJkiR3vfJw6BGiowAK69K5F1869+LQUwzWvAcfuOmrXw49RRWrqampra2tq60dPWr0+PHjJk2cNO2oqccfe+wpJ56Uk9zv8ujahUu2rAg9RXQUAORUMSq8HFtbG//3K78MPUWMPAYKhNSZJP+0eN72Vu/+FoACAEL60WuPLnj79dBTREoBAMH8es2Cn7z+eOgp4qUAgDCe2rD0n196IPQUUXMTGAjg8XWL71g8b3dnR+hBoqYAgKzd+8YT97z6687QY6AAgOzsbG/55ksP/Gb90tCDkCQKAMjMos1vfn3JvE0t20MPwjsUAFBxW1sbf/DKrx5duzD0IOxFAQAV1NjW8vOVT/985TPN7a2hZ2FfCgCoiLfWrvnxvfc+P6ulqX1X6FnowaJr7lYAQPqWvvzy33zt1oWLF3f93xm3XBB0HPay6Jq7u/6HF4IB6Ttu5sx7vv+Dh+b9/LPXfPqIww/v/sR5gutO/8QREFA5h0+cdNkll/75xZc8+fRT9/zkx4//5klbgYD2jP4uCgCorFKpdM6ZZ51z5lkLFy++8zvffOqZZxKHQhnaP/e7KQAgIyfMmvXdO7/59HPP3vy127oOhdRARfUS/V3cAwAydcZpp//bPT+68pOX19bWLr/pPrcHKmHRNXf3mf6JHQCQvbq6uquv+NS5Z51z/Y1fWLN2rd1AisrJ/W4KAAhj9nve868/vOcvv/ylx558MkmS7q2AJhiAfuV+NwUABDN61Khv/MM//fVtt95738+6f1ETlG9gud9NAQAhlUqlr9z4pfHjxn/n+9/b57c0wYEsv+m+lm2Ng/86CgAI79OfunL37vbv/eCuHn9XE3RJ/Ya5AgBy4bqrP71l69afzruvlz8TZxNU7kEpBQDkxZf/8qa31qx5+rln+/yTe2ZiIcsgm6djFQCQF6VS6e9uvvXCiz+6YeOG8v9WYcog+5dEKAAgR8aOHXv7bV/72OWXdXQM5PPi98nQnPdB8BfBKQAgX+bMPuGSj8696+4fDv5L7Z+wASsheNzvTwFATt31L3f//R23p/Klhg4dWldXV1dbO3LkyPHjxo8fO3byEUccNeWo6dOmHX/scXV1damskqJrrvjUw79+ZPVbb6X+lXtJ4VS6IYcp3wsFAMXX3t7e3t7elCRbt21btXr1nr9VV1c36/jjzzv7nPef/74jJ08ONeE+6uvrb/yfX7jqs9dmuWh1ZXcqFEBhpXj9SIG1tra+MH/+C/Pn3/6NO0+aM+eSj8x93++eXyqFf5vIc88665QTT3p+/ouhBymy8D9mICdeXLDgs1/8/IVz/+ypZ58JPUuSJMl1V3869AgFpwCAvSx/7bXLr7nqy7f8za5dgT/M/aQ5c37n1NPCzlBsCgDowU/n3feRP//4prffDjvGR//Hn4YdoNgUANCzV15dfskVl23YuDHgDOefe97Eww4LOECxKQDggFauWvWZz1+/q7U11AClUunDf/zfQq1eeAoA6M2iJUv+8c47Ag7wB+97f8DVi00BAH34v//6k8UvLQm1+ozp04+aMiXU6sWmAIA+dHR03PntbwUc4Pxzzwu4eoEpAKBvTz791LJXXg61+mknnxJq6WJTAEBZ7v/3B0MtffKcE/Pw4uTi8T0FyvKLXz0caumGhobp044OtXqBKQCgLOvWr1+5alWo1Y+ZPj3U0gWmAIByLVi0MNTSR9sBVIACAMr16uuvh1p6+rRpoZYuMAUAlOuttWtCLX34pEmhli4wBQCUq1+f1Z6uCeMPDrV0gSkAoFwtLS2hlh4zZsyQIUNCrV5UCgAoV1Nzc6ila2pqxo4ZE2r1olIAQLmGDgn5IbL19fUBVy8kBQCUK2wED6sbFnD1QlIAQLkOGjEi4OrDhtUFXL2QFABQrtAfzlUTdPUCUgBAuSZNnBhw9eaWYLegi0oBAOWaeczMgKs3h3sGqagUAFCuObNmB1y9qUkBpEwBAGWZcfTRB48fH3AAR0CpUwBAWT4Q9MPZ29vb29raAg5QSAoA6FupVPrQBz8YcIB169cHXL2oFADQtz98/wcOn3R4wAFWrg72WTQFpgCAPgyrq7v6ir8IO0PADyMrMAUA9OGKT1w2ZfKRYWewA6gEBQD05uz3nnn5pZ8IPUWyavXq0CMUkAIADuj4Y4/7u5tvLZXCB8WSpUtDj1BA4X+uQD6detLJ3//Wd0aOHBl6kGTFqpUBP4yswEK+uzeQTzU1NZ/42MevvfKqnHwI17O//W3oEYpJAQB7mTNr9hevv2H2e94TepB3PffC86FHKCYFACRJktTU1Lz39N+55KNzz37vmaFn2ddzz9sBVIQCgKjV19fPmTX7/HPPe//v/d6hhxwaepwePD//xY2bNoWeopgUABTfkCFD6urq6mprR40aNW7suIPHjZs8efK0o46acfSM42bOHDo01znws/vnhR6hsHL9g4eYXTr34kvnXhx6isCampoe+tXDoacoLI+BAvn10MO/9DkwlaMAgPz60U/vDT1CkSkAIKd++civlix9KfQURaYAgDzq6Oi441v/HHqKglMAQB792/3z3lyxIvQUBacAgNxpbGz85ne/E3qK4lMAQO589bZbN2zcGHqK4lMAQL7c/+8P/McvHgo9RRQUAJAjq1avvuVvvxZ6ilgoACAvGhsbP/vFz+9sago9SCwUAJALLS0tV33uM8teeTn0IBFRAEB4bW1t133hhhfmzw89SFwUABBYa2vrDV+68YmnfhN6kOh4N1AgpLc3b772husXLFoYepAYKQAgmJeWLbv2hs+tW78+9CCRcgQEhPHgQ/95yRWXSf+A7ACArG3bvv3mv73Nq72CUwBAdjo7O+c9+MA/3vn1zVs2h54FBQBk5bcvvnD7nV9fsHhR6EF4hwIAKm7+wgXf/l/f86Bn3igAoFJ279796OOP/eCeu73CK58UAJC+latWzXvwgZ/9fJ53dc4zBQCkZtXq1Y889uh//OIXi19aEnoW+qYAgEFpamp6YcH8p5979rEnnnj9zTdCj0M/KACgfzo7O9esXbP4pZcWLF60YOHCJcuWtre3hx6KgVAAQG/a2trWrlu3YtXKFStXvrHizeWvvfrK8uWNO3eGnosUKACISGdnZ8f/19ra2rJr165du5pbWnbubNzR2Lhjx45t27dv2brl7c2b3968ecPGDevWr9+4aVNnZ2fowamImnGTDknlC9WPbkjl6wDQp5ZtjYP/It4MDiBSCgAgUgoAIFIKACBSCgAgUgoAIFIKACBSCgAgUgoAIFIKACBSCgAgUgoAIFIKACBSCgAgUgoAIFIKACBSCgAgUgoAIFIKACBSCgAgUgoAIFIKACBSCgAgUgoAIFIKACBSCgAgUgoAIFIKACBSCgAgUgoAIFIKACBSCgAgUgoAIFIKACBSCgAgUgoAIFIKACBSCgAgUgoAIFIKACBSCgAgUgoAIFIKACBSCgAgUgoAIFIKACBSCgAgUgoAIFIKACBSCgAgUgoAIFIKACBSCgAgUgoAIFIKACBSCgAgUgoAIFIKACBSCgAgUgoAIFIKACBSCgAgUgoAIFIKACBSCgAgUgoAIFIKACBSCgAgUgoAIFIKACBSCgAgUgoAIFIKACBSCgAgUgoAIFIKACBSCgAgUgoAIFIKACBSCgAgUgoAIFKpFUDLtsa0vhQAvUgrb+0AACKlAAAipQAAIqUAACKlAAAipQAAIpVmAXgSFKDSUkxaOwCASCkAgEgpAIBIKQCASKVcAO4DA1ROuhlrBwAQqdLutvbQMwAQQPo7AKdAAJWQero6AgKIlAIAiJQCAIhURQrAbQCAdFUiV+0AACJVqQKwCQBIS4UStZQkiZcCAMRmd1u7IyCASFWwAJwCAQxe5bLUDgAgUpUtAJsAgMGoaIq+UwDuAwPEoyvzHQEBRKriBeAUCGBgKp2fdgAAkXq3ACp3G8AmAKC/Kpec3WlvBwAQqYwKwCYAoHzZZOZeBeBhUIBi2zPnszsCsgkAKEdmaZnpPQAdANC7LHNy3wJwCgRQVPskfNZPAdkEABxIxgkZ4DFQHQCwv+yzsYcCcAoEUDz7Z3uYF4LZBADsKUgq9lwAGWwCdABAlwzysMdU91YQAJEKWQA2AQABk/CABZDNrWAdAMQsmww8UJ6HPwLSAUCcgqdfbwXgeVCAatdLkoffASQ5qEGAjOUh9/oogMw2AXn4XgBkI7PE6z3Dc7ED6KIDgBjkJ+v6LoAs7wTk5/sCUAlZplyf6Z2jHUAXHQAUVd7yrawCyPhxoLx9jwAGL+NkKye3c7cD6KIDgCLJZ6aVWwDZvyYgn98vgP7KPs3KTOx+7AB0AEB/5Tb9k9weAXXTAUD1ynmC9a8Agrw5RM6/gwA9CpJd/UrpvO8AuugAoLpURWr1uwBCvUNcVXw3AZJwedXffB46sDWG1A7kLw5S1/e0fnRD9ksDlCPgpeoArs4HeAQU8J2ibQWAfKqu9E+q5R7APnQAkDfVmEsDP8kJdRDUxXEQkBPBo3/ARzKD2gEE/8iw4N93IHLBU2gwOTzYS/iw+4DEVgAIJHj0J4O+Cq/KewD7y8NPAohHMTInhYv34JuALrYCQAbyE/2DP4RPZwcQ/GZAt/z8bIDiyU/CpJK6qV2552QfkNgKABWQn+hP0rvmTjOy89MBiRoAUpKr6E9SPXFJOa9z1QGJGgAGIW/Rn6R93p5+WOetA5I9foqaAOhTDnO/S+p3WyuS1DnsgC42BEAvchv9SWWetalUTOe2AxIbAmBvec79LhV60rKCGZ3nDuhiQwCRy3/0J5V8zr6yAZ3/Dkj2/hegDKDwqiL0u1X0VVYVT+eq6IBuToegqKor97tU+jW2WURzdXVAl33+regDqDrVmPh7yuAdFjLK5WrsgD31+C9JK0BOVHvW7y+b99fJLpSrvQP2V7x/c0AeZPbuapm+HXR+3jMOIJ+yzMmsL8m7/tsKthUAGLzsL5HDfCCMrQDAnoKkYrBPBNMBAF1C5WHIoxjHQUDkwl4Kh/9MYFsBIE7B0y98ASQ5+C4AZCwPuZeX4xfHQUAk8hD9XfIVuGoAKLD8RH+XXBwB7SNv3yOAwcthsuX0WttWACiMHEZ/l1wnrBoAqlpuo79LFWSrGgCqTs6jv0vVpKoaAKpCVUR/lyrLUzUA5FYVRX+XqkzS7u+yJgCCq7rc71bdAWpDAARUvdHfpQjRaUMAZKnac79boRJTEwCVU5jc71bMoNQEQFqKl/vdCp6Pe/7klAFQpgKH/p4iysR9fqL6AOgWSeLv4/8BhxiPfd037l4AAAAASUVORK5CYII=">
+<style>
+:root{
+  --bg:#0f1512;
+  --bg-elev:#161f1b;
+  --bg-elev2:#1c2621;
+  --line:#26332c;
+  --ink:#eef3ef;
+  --ink-dim:#9db0a4;
+  --ink-faint:#6b7d72;
+  --brand:#3fae72;
+  --brand-dim:#245c3f;
+  --brand-glow: rgba(63,174,114,.18);
+  --gold:#d4a843;
+  --red:#e0654f;
+  --red-dim:#4a2a24;
+  --radius:14px;
+  --shadow: 0 8px 30px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:
+    radial-gradient(1200px 600px at 100% -10%, rgba(63,174,114,.08), transparent 60%),
+    var(--bg);
+  color:var(--ink);
+  font-family:'IBM Plex Sans Arabic','Cairo',sans-serif;
+  min-height:100vh;
+  padding-bottom:80px;
+}
+.wrap{max-width:1000px;margin:0 auto;padding:18px 16px 40px;}
+
+/* header */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-bottom:18px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:10px;}
+.brand .mark{
+  width:42px;height:42px;border-radius:11px;
+  background:linear-gradient(155deg,var(--brand),#2a7d4f);
+  display:flex;align-items:center;justify-content:center;
+  font-family:Cairo;font-weight:900;font-size:19px;color:#08150e;
+  box-shadow:0 4px 14px var(--brand-glow);
+  flex-shrink:0;
+}
+.brand h1{font-family:Cairo;font-weight:800;font-size:20px;margin:0;letter-spacing:.2px;}
+.brand p{margin:2px 0 0;color:var(--ink-faint);font-size:12px;}
+
+.month-select{
+  display:flex;align-items:center;gap:8px;
+  background:var(--bg-elev);border:1px solid var(--line);
+  border-radius:12px;padding:6px 6px 6px 12px;
+}
+.month-select button{
+  background:var(--bg-elev2);border:1px solid var(--line);color:var(--ink);
+  width:30px;height:30px;border-radius:8px;font-size:16px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+}
+.month-select button:active{transform:scale(.92);}
+.month-select .label{font-weight:600;font-size:14px;min-width:96px;text-align:center;}
+
+/* stats */
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px;
+}
+.stat-card{
+  background:var(--bg-elev);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px 12px;position:relative;overflow:hidden;
+}
+.stat-card .num{font-family:Cairo;font-weight:800;font-size:22px;line-height:1.1;}
+.stat-card .lbl{color:var(--ink-faint);font-size:11.5px;margin-top:6px;}
+.stat-card.brand{border-color:var(--brand-dim);}
+.stat-card.brand .num{color:var(--brand);}
+.stat-card.gold .num{color:var(--gold);}
+.stat-card.red .num{color:var(--red);}
+.progress-track{
+  height:6px;background:var(--bg-elev2);border-radius:99px;overflow:hidden;margin-top:8px;
+}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--brand-dim),var(--brand));border-radius:99px;transition:width .4s;}
+
+@media (max-width:640px){
+  .stats{grid-template-columns:repeat(2,1fr);}
+}
+
+/* toolbar */
+.toolbar{
+  display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;align-items:center;
+}
+.search-box{
+  flex:1;min-width:180px;position:relative;
+}
+.search-box input{
+  width:100%;background:var(--bg-elev);border:1px solid var(--line);color:var(--ink);
+  border-radius:12px;padding:11px 14px 11px 14px;font-size:14px;font-family:inherit;
+}
+.search-box input::placeholder{color:var(--ink-faint);}
+.search-box input:focus{outline:none;border-color:var(--brand-dim);}
+
+.btn{
+  border:none;border-radius:12px;padding:11px 16px;font-family:inherit;font-weight:600;
+  font-size:13.5px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;
+  white-space:nowrap;transition:.15s;
+}
+.btn:active{transform:scale(.96);}
+.btn-primary{background:var(--brand);color:#08150e;}
+.btn-primary:hover{background:#4bc082;}
+.btn-ghost{background:var(--bg-elev);color:var(--ink);border:1px solid var(--line);}
+.btn-ghost:hover{background:var(--bg-elev2);}
+.btn-whatsapp{background:#1f9e57;color:#eafff2;}
+.btn-whatsapp:hover{background:#25b566;}
+.btn-icon{
+  width:40px;height:40px;border-radius:12px;background:var(--bg-elev);
+  border:1px solid var(--line);color:var(--ink);font-size:17px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.btn-icon:active{transform:scale(.92);}
+.select-all-btn{
+  font-size:11px;font-weight:700;padding:5px 10px;border-radius:99px;
+  background:var(--bg-elev2);border:1px solid var(--line);color:var(--ink-dim);
+  cursor:pointer;flex-shrink:0;white-space:nowrap;
+}
+.select-all-btn:hover{border-color:var(--brand-dim);color:#c9f2da;}
+.select-all-btn.all-done{background:var(--brand-dim);border-color:var(--brand);color:#c9f2da;}
+
+/* filter chips */
+.chips{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;}
+.chip{
+  padding:7px 14px;border-radius:99px;font-size:12.5px;font-weight:600;cursor:pointer;
+  background:var(--bg-elev);border:1px solid var(--line);color:var(--ink-dim);
+}
+.chip.active{background:var(--brand-dim);border-color:var(--brand);color:#c9f2da;}
+
+/* places */
+.place{
+  background:var(--bg-elev);border:1px solid var(--line);border-radius:var(--radius);
+  margin-bottom:12px;overflow:hidden;
+}
+.place-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:14px 16px;cursor:pointer;user-select:none;
+}
+.place-head:hover{background:var(--bg-elev2);}
+.place-title{display:flex;align-items:center;gap:10px;}
+.place-title .dot{width:8px;height:8px;border-radius:50%;background:var(--brand);flex-shrink:0;}
+.place-title h3{font-family:Cairo;font-weight:700;font-size:15px;margin:0;}
+.place-meta{display:flex;align-items:center;gap:10px;color:var(--ink-faint);font-size:12px;}
+.place-meta .badge{
+  background:var(--bg-elev2);padding:3px 9px;border-radius:99px;font-weight:600;font-size:11px;
+}
+.place-meta .chevron{transition:transform .2s;color:var(--ink-faint);}
+.place.open .chevron{transform:rotate(180deg);}
+.place-body{display:none;border-top:1px solid var(--line);}
+.place.open .place-body{display:block;}
+
+.client-row{
+  display:flex;align-items:center;gap:10px;
+  padding:12px 16px;border-bottom:1px solid var(--line);
+}
+.client-row:last-child{border-bottom:none;}
+.client-row.closed{opacity:.5;}
+.client-check{
+  width:26px;height:26px;border-radius:8px;border:2px solid var(--line);
+  background:transparent;flex-shrink:0;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;color:transparent;font-size:15px;
+}
+.client-check.paid{background:var(--brand);border-color:var(--brand);color:#08150e;}
+.client-info{flex:1;min-width:0;cursor:pointer;}
+.client-info .name{font-weight:600;font-size:14px;}
+.client-info .meta{color:var(--ink-faint);font-size:11.5px;margin-top:2px;display:flex;gap:8px;flex-wrap:wrap;}
+.client-info .note-tag{color:var(--gold);}
+.client-amount{font-family:Cairo;font-weight:700;font-size:14.5px;color:var(--ink-dim);flex-shrink:0;min-width:52px;text-align:left;}
+.status-tag{
+  font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:99px;flex-shrink:0;
+}
+.status-tag.active{background:var(--brand-dim);color:#c9f2da;}
+.status-tag.closed{background:var(--red-dim);color:#f3b3a6;}
+
+.empty{
+  text-align:center;padding:60px 20px;color:var(--ink-faint);
+}
+.empty .big{font-size:34px;margin-bottom:10px;}
+
+/* fab */
+.fab{
+  position:fixed;bottom:22px;left:22px;
+  width:56px;height:56px;border-radius:50%;
+  background:var(--brand);color:#08150e;border:none;
+  font-size:26px;box-shadow:0 8px 24px var(--brand-glow);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;z-index:50;
+}
+.fab:active{transform:scale(.92);}
+
+/* modal */
+.overlay{
+  position:fixed;inset:0;background:rgba(4,8,6,.72);backdrop-filter:blur(3px);
+  display:none;align-items:flex-end;justify-content:center;z-index:100;
+}
+.overlay.show{display:flex;}
+@media (min-width:640px){.overlay{align-items:center;}}
+.modal{
+  background:var(--bg-elev);border:1px solid var(--line);
+  border-radius:20px 20px 0 0;width:100%;max-width:480px;
+  max-height:88vh;overflow-y:auto;padding:22px 20px 26px;
+  animation:slideup .25s ease;
+}
+@media (min-width:640px){.modal{border-radius:18px;}}
+@keyframes slideup{from{transform:translateY(30px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+.modal h2{font-family:Cairo;font-size:18px;margin:0 0 16px;}
+.field{margin-bottom:14px;}
+.field label{display:block;font-size:12.5px;color:var(--ink-dim);margin-bottom:6px;font-weight:600;}
+.field input,.field select,.field textarea{
+  width:100%;background:var(--bg-elev2);border:1px solid var(--line);color:var(--ink);
+  border-radius:10px;padding:11px 12px;font-size:14px;font-family:inherit;
+}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--brand-dim);}
+.field-row{display:flex;gap:10px;}
+.field-row .field{flex:1;}
+.modal-actions{display:flex;gap:10px;margin-top:20px;}
+.modal-actions .btn{flex:1;justify-content:center;}
+.btn-danger{background:var(--red-dim);color:#f3b3a6;}
+.datalist-hint{font-size:11px;color:var(--ink-faint);margin-top:5px;}
+
+.toast{
+  position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:var(--bg-elev2);border:1px solid var(--brand-dim);color:var(--ink);
+  padding:11px 20px;border-radius:99px;font-size:13px;font-weight:600;
+  opacity:0;transition:.25s;z-index:200;box-shadow:var(--shadow);pointer-events:none;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">
+      <div class="mark">FB</div>
+      <div>
+        <h1>فوكس بيزنيس</h1>
+        <p id="subCount">— عميل</p>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="month-select">
+        <button id="prevMonth">◀</button>
+        <div class="label" id="monthLabel">—</div>
+        <button id="nextMonth">▶</button>
+      </div>
+      <button class="btn-icon" id="settingsBtn" title="الإعدادات">⚙</button>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card brand">
+      <div class="num" id="statCollected">0</div>
+      <div class="lbl">تم تحصيله هذا الشهر (ج.م)</div>
+      <div class="progress-track"><div class="progress-fill" id="statProgress" style="width:0%"></div></div>
+    </div>
+    <div class="stat-card">
+      <div class="num" id="statExpected">0</div>
+      <div class="lbl">إجمالي المتوقع (ج.م)</div>
+    </div>
+    <div class="stat-card gold">
+      <div class="num" id="statPaidCount">0</div>
+      <div class="lbl">عدد من دفعوا</div>
+    </div>
+    <div class="stat-card red">
+      <div class="num" id="statRemaining">0</div>
+      <div class="lbl">متبقي عليهم</div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="🔍 دور بالاسم أو الرقم...">
+    </div>
+    <button class="btn btn-ghost" id="exportBtn">⬇ تصدير Excel</button>
+    <button class="btn btn-whatsapp" id="sendWhatsappBtn">📤 إرسال للمدير</button>
+  </div>
+
+  <div class="chips">
+    <div class="chip active" data-filter="all">الكل</div>
+    <div class="chip" data-filter="unpaid">لسه ما دفعوش</div>
+    <div class="chip" data-filter="paid">دفعوا</div>
+    <div class="chip" data-filter="closed">مغلق</div>
+  </div>
+
+  <div id="placesContainer"></div>
+</div>
+
+<button class="fab" id="addClientFab">+</button>
+
+<!-- Modal: Add/Edit Client -->
+<div class="overlay" id="clientOverlay">
+  <div class="modal">
+    <h2 id="clientModalTitle">إضافة عميل جديد</h2>
+    <input type="hidden" id="editClientId">
+    <div class="field">
+      <label>الاسم</label>
+      <input type="text" id="fName" placeholder="اسم العميل">
+    </div>
+    <div class="field">
+      <label>المكان / الجهة</label>
+      <input type="text" id="fPlace" list="placesList" placeholder="مثال: الجمعية النسائية">
+      <datalist id="placesList"></datalist>
+      <div class="datalist-hint">اختر من القائمة أو اكتب مكان جديد</div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label>الاشتراك الشهري (ج.م)</label>
+        <input type="number" id="fAmount" placeholder="0">
+      </div>
+      <div class="field">
+        <label>الحالة</label>
+        <select id="fStatus">
+          <option value="نشط">نشط</option>
+          <option value="مغلق">مغلق</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label>الرقم (اختياري)</label>
+      <input type="text" id="fNumber" placeholder="رقم الاشتراك أو الهوية">
+    </div>
+    <div class="field">
+      <label>ملاحظات</label>
+      <textarea id="fNote" rows="2" placeholder="أي ملاحظات..."></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-danger" id="deleteClientBtn" style="display:none;">حذف</button>
+      <button class="btn btn-ghost" id="cancelClientBtn">إلغاء</button>
+      <button class="btn btn-primary" id="saveClientBtn">حفظ</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Settings -->
+<div class="overlay" id="settingsOverlay">
+  <div class="modal">
+    <h2>الإعدادات</h2>
+    <div class="field">
+      <label>اسم المندوب (اللي بيحصل)</label>
+      <input type="text" id="setRepName" placeholder="مثال: أحمد محمد">
+    </div>
+    <div class="field">
+      <label>اسم المدير</label>
+      <input type="text" id="setManagerName" placeholder="مثال: أ. أحمد علاء">
+    </div>
+    <div class="field">
+      <label>رقم واتساب المدير</label>
+      <input type="text" id="setManagerPhone" placeholder="مثال: 01212555345">
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="cancelSettingsBtn">إلغاء</button>
+      <button class="btn btn-primary" id="saveSettingsBtn">حفظ</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------------- Seed data (imported from كل_عبدالله.xlsx) ---------------- */
+const SEED = [{"place": "الجمعيه النسائيه", "clients": [{"id": 1, "amount": 60.0, "number": "1284674349", "name": "رجب عبدالفتاح محمد عبدالكريم", "status": "نشط", "note": ""}, {"id": 2, "amount": 75.0, "number": "1226186949", "name": "مني احمد السيد", "status": "نشط", "note": ""}, {"id": 3, "amount": 75.0, "number": "1226236387", "name": "مني احمد السيد", "status": "نشط", "note": ""}, {"id": 4, "amount": 75.0, "number": "1226236386", "name": "مني احمد السيد", "status": "نشط", "note": ""}, {"id": 5, "amount": 75.0, "number": "1226236453", "name": "مني احمد السيد", "status": "نشط", "note": ""}, {"id": 6, "amount": 75.0, "number": "1226236452", "name": "مني احمد السيد", "status": "نشط", "note": ""}, {"id": 7, "amount": 60.0, "number": "1287999652", "name": "مروه فؤاد", "status": "نشط", "note": ""}, {"id": 8, "amount": 60.0, "number": "1226236909", "name": "عبير محمد عفيفي", "status": "نشط", "note": ""}, {"id": 9, "amount": 60.0, "number": "1285496498", "name": "عبير محمد عفيفي", "status": "نشط", "note": ""}, {"id": 10, "amount": 60.0, "number": "1284978386", "name": "عبير محمد عفيفي", "status": "نشط", "note": ""}, {"id": 11, "amount": 60.0, "number": "1226191646", "name": "فاطمه محمد السيد عبدالحي", "status": "نشط", "note": ""}, {"id": 12, "amount": 60.0, "number": "1226191796", "name": "فوزيه السيد عبدالحي", "status": "نشط", "note": ""}, {"id": 13, "amount": 60.0, "number": "1226186714", "name": "فريده السيد عبدالحي", "status": "نشط", "note": ""}, {"id": 14, "amount": 75.0, "number": "1212220324", "name": "عبير محمد عفيفي", "status": "نشط", "note": ""}, {"id": 15, "amount": 60.0, "number": "1226236319", "name": "ام ابراهيم", "status": "نشط", "note": ""}, {"id": 16, "amount": 60.0, "number": "1226236519", "name": "ام ابراهيم", "status": "نشط", "note": ""}, {"id": 17, "amount": 60.0, "number": "1226236753", "name": "ام ابراهيم", "status": "نشط", "note": ""}, {"id": 18, "amount": 60.0, "number": "1285118930", "name": "ام ابراهيم", "status": "نشط", "note": ""}, {"id": 19, "amount": 100.0, "number": "1286376689", "name": "يونس", "status": "نشط", "note": ""}, {"id": 20, "amount": 75.0, "number": "1285429762", "name": "تبع ام ابراهيم", "status": "نشط", "note": ""}, {"id": 21, "amount": 60.0, "number": "1226235413", "name": "السيده مختار", "status": "نشط", "note": ""}, {"id": 22, "amount": 60.0, "number": "1226236265", "name": "مروه غريب", "status": "نشط", "note": ""}, {"id": 23, "amount": 60.0, "number": "1285119068", "name": "سميه عبدالرؤوف", "status": "نشط", "note": ""}, {"id": 24, "amount": 75.0, "number": "1289777815", "name": "هدي", "status": "نشط", "note": ""}, {"id": 25, "amount": 60.0, "number": "1226237072", "name": "رشا", "status": "نشط", "note": ""}, {"id": 26, "amount": 60.0, "number": "1286596467", "name": "علا", "status": "نشط", "note": ""}, {"id": 27, "amount": 60.0, "number": "1287500423", "name": "ابراهيم احمد ابراهيم", "status": "نشط", "note": ""}, {"id": 28, "amount": 75.0, "number": "1289777679", "name": "رشا", "status": "نشط", "note": ""}, {"id": 29, "amount": 75.0, "number": "1211928322", "name": "ام ابرهيم", "status": "نشط", "note": ""}, {"id": 30, "amount": 75.0, "number": "1212220467", "name": "عبله علي ابراهيم علي مرعي", "status": "نشط", "note": ""}, {"id": 31, "amount": 75.0, "number": "1203435444", "name": "فاطمة محمد حسان ابوالعلا", "status": "نشط", "note": ""}, {"id": 32, "amount": 75.0, "number": "1201777252", "name": "مروه فؤاد", "status": "نشط", "note": ""}, {"id": 33, "amount": 75.0, "number": "1222814504", "name": "فاطمه محمد حسان", "status": "نشط", "note": ""}]}, {"place": "الشباب والرياضه", "clients": [{"id": 34, "amount": 75.0, "number": "1220210103", "name": "وليد فرماوي دسوقي", "status": "نشط", "note": ""}, {"id": 35, "amount": 75.0, "number": "1220158121", "name": "ايمان ابو المجد ابراهيم", "status": "نشط", "note": ""}, {"id": 36, "amount": 75.0, "number": "1220246034", "name": "هدير مصطفي احمد محمد", "status": "نشط", "note": ""}, {"id": 37, "amount": 75.0, "number": "1221912969", "name": "محمد عبدالفتاح عطا محمد", "status": "نشط", "note": ""}]}, {"place": "البنك الزراعي", "clients": [{"id": 38, "amount": 75.0, "number": "1286325112", "name": "زايد", "status": "نشط", "note": ""}, {"id": 39, "amount": 75.0, "number": "1286325113", "name": "زايد", "status": "نشط", "note": ""}, {"id": 40, "amount": 75.0, "number": "1206333543", "name": "محمد سيد عبدالنبي", "status": "نشط", "note": ""}, {"id": 41, "amount": 75.0, "number": "1286325138", "name": "انور", "status": "نشط", "note": ""}, {"id": 114, "amount": 75.0, "number": "1208133353", "name": "حسام محمد شوقي محمود اسماعيل", "status": "نشط", "note": ""}]}, {"place": "لافيتشي", "clients": [{"id": 42, "amount": 75.0, "number": "1289355502", "name": "حسين مجدي زين العابدين حسين", "status": "نشط", "note": ""}, {"id": 43, "amount": 75.0, "number": "1289355575", "name": "حسين مجدي زين العابدين حسين", "status": "نشط", "note": ""}, {"id": 44, "amount": 75.0, "number": "1208083388", "name": "حسين مجدي", "status": "نشط", "note": ""}, {"id": 45, "amount": 0, "number": "1286669106", "name": "علاء حسني احد السيد غز", "status": "مغلق", "note": ""}, {"id": 46, "amount": 0, "number": "1287066626", "name": "اسامه ايمن حسين السيد حسين", "status": "مغلق", "note": ""}, {"id": 47, "amount": 0, "number": "1284022213", "name": "يوسف احمد محمد حسين عواد", "status": "مغلق", "note": ""}, {"id": 48, "amount": 0, "number": "1285054441", "name": "محمد علاء الدين محمود حسين", "status": "مغلق", "note": ""}, {"id": 49, "amount": 0, "number": "1283402224", "name": "محمد علاء الدين محمود حسين", "status": "مغلق", "note": ""}, {"id": 50, "amount": 0, "number": "1201111386", "name": "سما عبدالمنعم جمال عبدالناصر عبدالمنعم", "status": "مغلق", "note": ""}, {"id": 51, "amount": 0, "number": "1201333358", "name": "اسراء حسني عبدالمحسن محمد مخيمر", "status": "مغلق", "note": ""}]}, {"place": "الشبان المسلمين", "clients": [{"id": 52, "amount": 150.0, "number": "1220158791", "name": "احمد محمد احمد", "status": "نشط", "note": ""}, {"id": 53, "amount": 150.0, "number": "1220418616", "name": "احمد محمد احمد", "status": "نشط", "note": ""}, {"id": 54, "amount": 150.0, "number": "1285713799", "name": "احمد محمد احمد", "status": "نشط", "note": ""}, {"id": 55, "amount": 150.0, "number": "1220140492", "name": "حنان محمد عماد", "status": "نشط", "note": ""}, {"id": 56, "amount": 60.0, "number": "1205444901", "name": "حسام حسن محمد حسن المزين", "status": "نشط", "note": ""}, {"id": 57, "amount": 75.0, "number": "1220204589", "name": "حسام حسن محمد حسن", "status": "نشط", "note": ""}, {"id": 58, "amount": 150.0, "number": "1226189686", "name": "رضا محمد السيد خليفه", "status": "نشط", "note": ""}, {"id": 59, "amount": 150.0, "number": "1220254056", "name": "هانم سليمان عيسى سليمان", "status": "نشط", "note": ""}, {"id": 60, "amount": 150.0, "number": "1220253056", "name": "هانم سليمان عيسى سليمان", "status": "نشط", "note": ""}, {"id": 61, "amount": 75.0, "number": "1220257858", "name": "اسماء حسام عبدالحميد", "status": "نشط", "note": ""}, {"id": 62, "amount": 150.0, "number": "1220253406", "name": "اميره مجدي حسين", "status": "نشط", "note": ""}, {"id": 63, "amount": 150.0, "number": "1220243750", "name": "احلام سيد بيومي", "status": "نشط", "note": ""}, {"id": 64, "amount": 75.0, "number": "1284623972", "name": "عبير كمال", "status": "نشط", "note": ""}, {"id": 65, "amount": 75.0, "number": "1284632527", "name": "عبير كمال", "status": "نشط", "note": ""}, {"id": 66, "amount": 120.0, "number": "1289487739", "name": "محمد عبدالله تركي السيد", "status": "نشط", "note": ""}, {"id": 67, "amount": 75.0, "number": "1220154601", "name": "ريهام عادل عرفه علي حجاب", "status": "نشط", "note": ""}, {"id": 68, "amount": 75.0, "number": "1222107249", "name": "عمرو رجب رمضان عبدالحميد السيد", "status": "نشط", "note": ""}, {"id": 69, "amount": 75.0, "number": "1285738948", "name": "ساره عمرو رجب رمضان عبدالحميد", "status": "نشط", "note": ""}, {"id": 70, "amount": 0, "number": "1222313974", "name": "ابراهيم بركات", "status": "مغلق", "note": ""}, {"id": 71, "amount": 0, "number": "1222313983", "name": "ابراهيم بركات", "status": "مغلق", "note": ""}, {"id": 72, "amount": 0, "number": "1220260949", "name": "شيماء عبدالحفيظ عبدالتواب السيد عبدالخالق", "status": "مغلق", "note": ""}, {"id": 73, "amount": 200.0, "number": "1207039771", "name": "محمود طارق فرج السيد فرج", "status": "نشط", "note": ""}, {"id": 74, "amount": 75.0, "number": "1207033617", "name": "امينه", "status": "نشط", "note": ""}, {"id": 75, "amount": 75.0, "number": "1280312226", "name": "محمد عبدالله تركي السيد بيومي", "status": "نشط", "note": ""}, {"id": 79, "amount": 0, "number": "1220243507", "name": "سالي مجدي ابراهيم", "status": "نشط", "note": ""}, {"id": 80, "amount": 0, "number": "1220245410", "name": "سالي مجدي ابراهيم", "status": "نشط", "note": ""}, {"id": 81, "amount": 0, "number": "1220238434", "name": "فاطمه صلاح الدين محمود صباحي", "status": "نشط", "note": ""}, {"id": 82, "amount": 0, "number": "1220271617", "name": "هبه رجب محمد الشحات", "status": "نشط", "note": ""}, {"id": 83, "amount": 0, "number": "1220280678", "name": "اماني ممدوح محمد متولي", "status": "نشط", "note": ""}, {"id": 84, "amount": 0, "number": "1220255465", "name": "اماني ممدوح محمد متولي", "status": "نشط", "note": ""}, {"id": 85, "amount": 0, "number": "1220258854", "name": "اماني ممدوح محمد متولي", "status": "نشط", "note": ""}, {"id": 86, "amount": 0, "number": "1211934019", "name": "سميه سعيد امين حسن", "status": "نشط", "note": ""}, {"id": 87, "amount": 150.0, "number": "1222151767", "name": "مصطفي الهادي امين سليمان", "status": "نشط", "note": ""}, {"id": 88, "amount": 150.0, "number": "1284393674", "name": "مصطفي عبدالهادي", "status": "نشط", "note": ""}]}, {"place": "الاداره المركزيه للأزهر لشريف ببنها", "clients": [{"id": 76, "amount": 0, "number": "1226096112", "name": "مصطفي الهادي عبدالخالق عفيفي", "status": "مغلق", "note": ""}]}, {"place": "مدرسه في ضهر البنك الاهلي", "clients": [{"id": 77, "amount": 60.0, "number": "1220244841", "name": "هدي محمد السيد سليمان", "status": "نشط", "note": ""}, {"id": 78, "amount": 60.0, "number": "1220417879", "name": "هدي محمد السيد سليمان", "status": "نشط", "note": ""}]}, {"place": "الجامعه", "clients": [{"id": 89, "amount": 1870.0, "number": "1220270751", "name": "مروان", "status": "نشط", "note": ""}, {"id": 90, "amount": 0, "number": "1220270738", "name": "مروان", "status": "نشط", "note": ""}, {"id": 91, "amount": 0, "number": "1207099589", "name": "مروان", "status": "نشط", "note": ""}, {"id": 92, "amount": 75.0, "number": "1220154397", "name": "نجاه السيد عبدالهادي", "status": "نشط", "note": "رحاب عزب"}, {"id": 93, "amount": 75.0, "number": "1220154376", "name": "نجاه السيد عبدالهادي", "status": "نشط", "note": ""}, {"id": 94, "amount": 75.0, "number": "1220265886", "name": "عبدالرحمن محمود عبدالدايم حسن", "status": "نشط", "note": ""}, {"id": 95, "amount": 0, "number": "1220153580", "name": "اسراء عليوه الطوخي عليوه", "status": "مغلق", "note": ""}, {"id": 96, "amount": 0, "number": "1220159170", "name": "اسراء عليوه الطوخي عليوه", "status": "مغلق", "note": ""}, {"id": 97, "amount": 75.0, "number": "1220366044", "name": "رحاب فتحي مصطفي", "status": "نشط", "note": ""}, {"id": 98, "amount": 0, "number": "1285117021", "name": "ايه انور ابراهيم", "status": "مغلق", "note": ""}, {"id": 99, "amount": 0, "number": "1285117023", "name": "ايه انور ابراهيم", "status": "مغلق", "note": ""}, {"id": 100, "amount": 0, "number": "1285117042", "name": "ايمان محمد السيد", "status": "مغلق", "note": ""}, {"id": 101, "amount": 75.0, "number": "1226184272", "name": "محمود طه عبدالحكيم سيد هلال", "status": "نشط", "note": ""}, {"id": 102, "amount": 75.0, "number": "1207385567", "name": "محمود طه عبدالحكيم سيد هلال", "status": "نشط", "note": ""}, {"id": 103, "amount": 100.0, "number": "1220140987", "name": "محمود طه عبدالحكيم السيد", "status": "نشط", "note": ""}, {"id": 104, "amount": 0, "number": "1220141957", "name": "احمد عبدالسميع محمد احمد", "status": "مغلق", "note": ""}, {"id": 105, "amount": 75.0, "number": "1220154079", "name": "مصطفي عبدالعزيز حسن هادي", "status": "نشط", "note": ""}, {"id": 106, "amount": 250.0, "number": "1285375954", "name": "مصطفي عادل فرج مصطفي الخولي", "status": "نشط", "note": ""}, {"id": 107, "amount": 150.0, "number": "1285495384", "name": "عادل فرج فرج مصطفي الخولي", "status": "نشط", "note": ""}, {"id": 108, "amount": 730.0, "number": "1284957516", "name": "زينب مهدي فريد", "status": "نشط", "note": ""}, {"id": 109, "amount": 0, "number": "1207037994", "name": "مهدي فريد محمد موسي", "status": "نشط", "note": ""}, {"id": 110, "amount": 75.0, "number": "1283462153", "name": "اسماء طارق رجب محمد طه", "status": "نشط", "note": ""}, {"id": 111, "amount": 75.0, "number": "1285116853", "name": "اسماء طارق رجب محمد طه", "status": "نشط", "note": ""}]}, {"place": "مدرسه ابن خلدون", "clients": [{"id": 112, "amount": 100.0, "number": "1220270604", "name": "عبير محمد عبدالرازق", "status": "نشط", "note": ""}, {"id": 113, "amount": 60.0, "number": "1220260106", "name": "عبير محمد عبدالرازق", "status": "نشط", "note": ""}]}, {"place": "مستشفي الصفا", "clients": [{"id": 115, "amount": 100.0, "number": "1220159012", "name": "سماح محمد فتحي", "status": "نشط", "note": ""}]}, {"place": "التضامن", "clients": [{"id": 116, "amount": 150.0, "number": "1284658389", "name": "احمد عبدالحميد السيد هاشم", "status": "نشط", "note": ""}]}, {"place": "خاااااص", "clients": [{"id": 117, "amount": 150.0, "number": "1287917208", "name": "سعيد نبيل محمد محمود", "status": "نشط", "note": ""}, {"id": 118, "amount": 150.0, "number": "1287915905", "name": "سعيد نبيل محمد محمود", "status": "نشط", "note": ""}, {"id": 119, "amount": 100.0, "number": "1284732962", "name": "محمد محمد صلاح مصلحي صقر", "status": "نشط", "note": ""}, {"id": 120, "amount": 0, "number": "1286033290", "name": "عبدالرحمن احمد محمد", "status": "مغلق", "note": ""}, {"id": 121, "amount": 150.0, "number": "1287508453", "name": "شريف محمد نجيب عبدالحليم", "status": "نشط", "note": ""}, {"id": 122, "amount": 150.0, "number": "1287509489", "name": "شريف محمد نجيب عبدالحليم", "status": "نشط", "note": ""}, {"id": 123, "amount": 150.0, "number": "1287507814", "name": "حسين محمود حسين محمود دياب", "status": "نشط", "note": ""}, {"id": 124, "amount": 75.0, "number": "1284785389", "name": "مصطفي طارق جوده محمد عبدالدايم", "status": "نشط", "note": ""}, {"id": 125, "amount": 75.0, "number": "1284785689", "name": "مصطفي طارق جوده محمد عبدالدايم", "status": "نشط", "note": ""}, {"id": 126, "amount": 75.0, "number": "1287696793", "name": "طارق وفرح", "status": "نشط", "note": ""}, {"id": 127, "amount": 75.0, "number": "1287917948", "name": "طارق وفرح", "status": "نشط", "note": ""}, {"id": 128, "amount": 0, "number": "1220157433", "name": "خالد سعيد طه عطوه", "status": "نشط", "note": ""}, {"id": 129, "amount": 120.0, "number": "1283333797", "name": "عزازي وصلني", "status": "نشط", "note": ""}]}, {"place": "هيئه قضايا الدوله", "clients": [{"id": 130, "amount": 100.0, "number": "1220418613", "name": "سعاد نصر الدين", "status": "نشط", "note": ""}, {"id": 131, "amount": 75.0, "number": "1220175665", "name": "سعاد نصرالدين عبدالمنعم", "status": "نشط", "note": ""}, {"id": 132, "amount": 75.0, "number": "1285294263", "name": "ابراهيم يحي مصطفي الكردي", "status": "نشط", "note": ""}, {"id": 133, "amount": 75.0, "number": "1283173329", "name": "احمد ابراهيم", "status": "نشط", "note": ""}]}];
+
+/* ---------------- State & persistence ---------------- */
+const STORAGE_KEY = 'tahseel_state_v1';
+
+function loadState(){
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if(raw){
+    try { return JSON.parse(raw); } catch(e){}
+  }
+  // first run: build from seed
+  let nextId = 1;
+  const places = SEED.map(g => {
+    return {
+      id: crypto.randomUUID(),
+      name: g.place,
+      clients: g.clients.map(c => {
+        nextId = Math.max(nextId, c.id + 1);
+        return {
+          id: c.id,
+          name: c.name,
+          number: c.number || '',
+          amount: c.amount || 0,
+          status: c.status === 'مغلق' ? 'مغلق' : 'نشط',
+          note: c.note || ''
+        };
+      })
+    };
+  });
+  return {
+    places, payments: {}, nextClientId: nextId,
+    repName: '', managerName: 'أ. أحمد علاء', managerPhone: '01212555345'
+  };
+}
+
+let state = loadState();
+// backward-compat: fill in settings fields for states saved before this feature existed
+if(state.repName === undefined) state.repName = '';
+if(state.managerName === undefined) state.managerName = 'أ. أحمد علاء';
+if(state.managerPhone === undefined) state.managerPhone = '01212555345';
+
+function saveState(){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+/* ---------------- Month handling ---------------- */
+let currentMonth = new Date().toISOString().slice(0,7); // YYYY-MM
+
+const monthNames = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+function monthLabel(ym){
+  const [y,m] = ym.split('-').map(Number);
+  return monthNames[m-1] + ' ' + y;
+}
+function shiftMonth(ym, delta){
+  let [y,m] = ym.split('-').map(Number);
+  m += delta;
+  if(m<1){m=12;y--;} if(m>12){m=1;y++;}
+  return y+'-'+String(m).padStart(2,'0');
+}
+
+function paymentKey(clientId, ym){ return clientId+'_'+ym; }
+function isPaid(clientId, ym){ return !!state.payments[paymentKey(clientId, ym)]; }
+function togglePaid(clientId, ym){
+  const key = paymentKey(clientId, ym);
+  if(state.payments[key]) delete state.payments[key];
+  else state.payments[key] = { date: new Date().toISOString() };
+  saveState();
+}
+
+/* ---------------- Filters ---------------- */
+let currentFilter = 'all';
+let searchTerm = '';
+
+/* ---------------- Rendering ---------------- */
+const placesContainer = document.getElementById('placesContainer');
+const monthLabelEl = document.getElementById('monthLabel');
+const subCountEl = document.getElementById('subCount');
+
+let openPlaces = new Set(); // track expanded state across re-renders
+
+function allClients(){
+  const out = [];
+  state.places.forEach(p => p.clients.forEach(c => out.push({...c, placeId:p.id, placeName:p.name})));
+  return out;
+}
+
+function render(){
+  monthLabelEl.textContent = monthLabel(currentMonth);
+
+  const clients = allClients();
+  subCountEl.textContent = clients.length + ' عميل في ' + state.places.length + ' مكان';
+
+  // stats (based on active clients only)
+  const active = clients.filter(c => c.status === 'نشط');
+  const expected = active.reduce((s,c) => s + Number(c.amount||0), 0);
+  const paidClients = active.filter(c => isPaid(c.id, currentMonth));
+  const collected = paidClients.reduce((s,c) => s + Number(c.amount||0), 0);
+  const remaining = expected - collected;
+
+  document.getElementById('statCollected').textContent = collected.toLocaleString('ar-EG');
+  document.getElementById('statExpected').textContent = expected.toLocaleString('ar-EG');
+  document.getElementById('statPaidCount').textContent = paidClients.length + ' / ' + active.length;
+  document.getElementById('statRemaining').textContent = remaining.toLocaleString('ar-EG');
+  document.getElementById('statProgress').style.width = (expected>0 ? Math.min(100, collected/expected*100) : 0) + '%';
+
+  // datalist for places
+  const dl = document.getElementById('placesList');
+  dl.innerHTML = state.places.map(p => `<option value="${escapeHtml(p.name)}">`).join('');
+
+  // build filtered view
+  placesContainer.innerHTML = '';
+  const term = searchTerm.trim().toLowerCase();
+
+  let anyVisible = false;
+
+  state.places.forEach(place => {
+    let clientsToShow = place.clients.filter(c => {
+      if(term && !(c.name.toLowerCase().includes(term) || (c.number||'').includes(term))) return false;
+      const paid = isPaid(c.id, currentMonth);
+      if(currentFilter === 'unpaid' && (c.status !== 'نشط' || paid)) return false;
+      if(currentFilter === 'paid' && (c.status !== 'نشط' || !paid)) return false;
+      if(currentFilter === 'closed' && c.status !== 'مغلق') return false;
+      return true;
+    });
+
+    if(clientsToShow.length === 0) return;
+    anyVisible = true;
+
+    const activeInPlace = place.clients.filter(c=>c.status==='نشط');
+    const paidInPlace = activeInPlace.filter(c => isPaid(c.id, currentMonth));
+
+    const el = document.createElement('div');
+    el.className = 'place' + (openPlaces.has(place.id) || term ? ' open' : '');
+    el.innerHTML = `
+      <div class="place-head" data-place="${place.id}">
+        <div class="place-title">
+          <div class="dot"></div>
+          <h3>${escapeHtml(place.name)}</h3>
+        </div>
+        <div class="place-meta">
+          <span class="badge">${paidInPlace.length}/${activeInPlace.length} دفعوا</span>
+          <button class="select-all-btn ${activeInPlace.length>0 && paidInPlace.length===activeInPlace.length ? 'all-done':''}" data-selectall="${place.id}">
+            ${activeInPlace.length>0 && paidInPlace.length===activeInPlace.length ? '✕ إلغاء الكل' : '✓ تحديد الكل'}
+          </button>
+          <span class="chevron">▾</span>
+        </div>
+      </div>
+      <div class="place-body">
+        ${clientsToShow.map(c => clientRowHtml(c)).join('')}
+      </div>
+    `;
+    placesContainer.appendChild(el);
+  });
+
+  if(!anyVisible){
+    placesContainer.innerHTML = `<div class="empty"><div class="big">🗂️</div>لا توجد نتائج مطابقة</div>`;
+  }
+
+  attachListeners();
+}
+
+function clientRowHtml(c){
+  const paid = isPaid(c.id, currentMonth);
+  const closed = c.status === 'مغلق';
+  return `
+    <div class="client-row ${closed?'closed':''}" data-id="${c.id}">
+      ${closed
+        ? `<div class="client-check" style="visibility:hidden"></div>`
+        : `<button class="client-check ${paid?'paid':''}" data-toggle="${c.id}">${paid?'✓':''}</button>`
+      }
+      <div class="client-info" data-edit="${c.id}">
+        <div class="name">${escapeHtml(c.name)}</div>
+        <div class="meta">
+          ${c.number ? `<span>#${escapeHtml(c.number)}</span>` : ''}
+          ${c.note ? `<span class="note-tag">📝 ${escapeHtml(c.note)}</span>` : ''}
+        </div>
+      </div>
+      <div class="client-amount">${Number(c.amount||0).toLocaleString('ar-EG')}</div>
+      <div class="status-tag ${closed?'closed':'active'}">${closed?'مغلق':'نشط'}</div>
+    </div>
+  `;
+}
+
+function escapeHtml(s){
+  return String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+function attachListeners(){
+  document.querySelectorAll('.place-head').forEach(h => {
+    h.addEventListener('click', () => {
+      const id = h.dataset.place;
+      const placeEl = h.closest('.place');
+      if(openPlaces.has(id)){ openPlaces.delete(id); placeEl.classList.remove('open'); }
+      else { openPlaces.add(id); placeEl.classList.add('open'); }
+    });
+  });
+  document.querySelectorAll('[data-toggle]').forEach(b => {
+    b.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const id = Number(b.dataset.toggle);
+      togglePaid(id, currentMonth);
+      render();
+      showToast(isPaid(id, currentMonth) ? 'تم تسجيل التحصيل ✓' : 'تم إلغاء التحصيل');
+    });
+  });
+  document.querySelectorAll('[data-selectall]').forEach(b => {
+    b.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const placeId = b.dataset.selectall;
+      const place = state.places.find(p => p.id === placeId);
+      if(!place) return;
+      const active = place.clients.filter(c => c.status === 'نشط');
+      const allPaid = active.length > 0 && active.every(c => isPaid(c.id, currentMonth));
+      active.forEach(c => {
+        const key = paymentKey(c.id, currentMonth);
+        if(allPaid) delete state.payments[key];
+        else state.payments[key] = { date: new Date().toISOString() };
+      });
+      saveState();
+      render();
+      showToast(allPaid ? 'تم إلغاء تحديد المكان بالكامل' : 'تم تحديد كل المكان كمحصّل ✓');
+    });
+  });
+  document.querySelectorAll('[data-edit]').forEach(row => {
+    row.addEventListener('click', () => openEditModal(Number(row.dataset.edit)));
+  });
+}
+
+/* ---------------- Toast ---------------- */
+let toastTimer;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 1800);
+}
+
+/* ---------------- Month nav ---------------- */
+document.getElementById('prevMonth').addEventListener('click', () => { currentMonth = shiftMonth(currentMonth,-1); render(); });
+document.getElementById('nextMonth').addEventListener('click', () => { currentMonth = shiftMonth(currentMonth,1); render(); });
+
+/* ---------------- Search & filters ---------------- */
+document.getElementById('searchInput').addEventListener('input', (e) => {
+  searchTerm = e.target.value;
+  render();
+});
+document.querySelectorAll('.chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+    chip.classList.add('active');
+    currentFilter = chip.dataset.filter;
+    render();
+  });
+});
+
+/* ---------------- Add / Edit modal ---------------- */
+const clientOverlay = document.getElementById('clientOverlay');
+const clientModalTitle = document.getElementById('clientModalTitle');
+const deleteClientBtn = document.getElementById('deleteClientBtn');
+
+function openAddModal(){
+  clientModalTitle.textContent = 'إضافة عميل جديد';
+  document.getElementById('editClientId').value = '';
+  document.getElementById('fName').value = '';
+  document.getElementById('fPlace').value = '';
+  document.getElementById('fAmount').value = '';
+  document.getElementById('fStatus').value = 'نشط';
+  document.getElementById('fNumber').value = '';
+  document.getElementById('fNote').value = '';
+  deleteClientBtn.style.display = 'none';
+  clientOverlay.classList.add('show');
+}
+
+function openEditModal(clientId){
+  let found=null, foundPlace=null;
+  for(const p of state.places){
+    const c = p.clients.find(cc => cc.id === clientId);
+    if(c){ found=c; foundPlace=p; break; }
+  }
+  if(!found) return;
+  clientModalTitle.textContent = 'تعديل بيانات العميل';
+  document.getElementById('editClientId').value = clientId;
+  document.getElementById('fName').value = found.name;
+  document.getElementById('fPlace').value = foundPlace.name;
+  document.getElementById('fAmount').value = found.amount;
+  document.getElementById('fStatus').value = found.status;
+  document.getElementById('fNumber').value = found.number;
+  document.getElementById('fNote').value = found.note;
+  deleteClientBtn.style.display = 'inline-flex';
+  clientOverlay.classList.add('show');
+}
+
+document.getElementById('addClientFab').addEventListener('click', openAddModal);
+document.getElementById('cancelClientBtn').addEventListener('click', () => clientOverlay.classList.remove('show'));
+clientOverlay.addEventListener('click', (e) => { if(e.target === clientOverlay) clientOverlay.classList.remove('show'); });
+
+function findOrCreatePlace(name){
+  let p = state.places.find(pp => pp.name.trim() === name.trim());
+  if(!p){
+    p = { id: crypto.randomUUID(), name: name.trim(), clients: [] };
+    state.places.push(p);
+  }
+  return p;
+}
+
+document.getElementById('saveClientBtn').addEventListener('click', () => {
+  const id = document.getElementById('editClientId').value;
+  const name = document.getElementById('fName').value.trim();
+  const placeName = document.getElementById('fPlace').value.trim();
+  const amount = Number(document.getElementById('fAmount').value) || 0;
+  const status = document.getElementById('fStatus').value;
+  const number = document.getElementById('fNumber').value.trim();
+  const note = document.getElementById('fNote').value.trim();
+
+  if(!name || !placeName){
+    showToast('الاسم والمكان مطلوبين');
+    return;
+  }
+
+  if(id){
+    // editing: remove from old place, add to (possibly new) place
+    const clientId = Number(id);
+    let oldPlace = null, client = null;
+    for(const p of state.places){
+      const idx = p.clients.findIndex(c => c.id === clientId);
+      if(idx !== -1){ oldPlace = p; client = p.clients[idx]; p.clients.splice(idx,1); break; }
+    }
+    if(client){
+      client.name = name; client.amount = amount; client.status = status;
+      client.number = number; client.note = note;
+      const newPlace = findOrCreatePlace(placeName);
+      newPlace.clients.push(client);
+    }
+    state.places = state.places.filter(p => p.clients.length > 0);
+  } else {
+    const newPlace = findOrCreatePlace(placeName);
+    newPlace.clients.push({
+      id: state.nextClientId++,
+      name, amount, status, number, note
+    });
+  }
+
+  saveState();
+  clientOverlay.classList.remove('show');
+  render();
+  showToast('تم الحفظ ✓');
+});
+
+deleteClientBtn.addEventListener('click', () => {
+  const id = Number(document.getElementById('editClientId').value);
+  if(!confirm('متأكد من حذف هذا العميل؟')) return;
+  for(const p of state.places){
+    const idx = p.clients.findIndex(c => c.id === id);
+    if(idx !== -1){ p.clients.splice(idx,1); break; }
+  }
+  state.places = state.places.filter(p => p.clients.length > 0);
+  saveState();
+  clientOverlay.classList.remove('show');
+  render();
+  showToast('تم الحذف');
+});
+
+/* ---------------- Export to Excel (grouped by place, normal colors) ---------------- */
+async function exportColoredExcel(){
+  const wb = new ExcelJS.Workbook();
+  wb.creator = 'تحصيل';
+  wb.created = new Date();
+  const ws = wb.addWorksheet('تحصيل ' + monthLabel(currentMonth), {
+    views: [{ rightToLeft: true }]
+  });
+
+  ws.columns = [
+    { header: 'المكان',   key: 'place',  width: 26 },
+    { header: 'الاسم',    key: 'name',   width: 30 },
+    { header: 'الرقم',    key: 'number', width: 15 },
+    { header: 'الاشتراك', key: 'amount', width: 12 },
+    { header: 'الحالة',   key: 'status', width: 10 },
+    { header: 'التحصيل',  key: 'paid',   width: 16 },
+    { header: 'ملاحظات',  key: 'note',   width: 22 },
+  ];
+
+  // header row style (plain)
+  const headerRow = ws.getRow(1);
+  headerRow.eachCell(cell => {
+    cell.font = { bold: true, size: 12, name: 'Calibri' };
+    cell.alignment = { horizontal: 'center', vertical: 'middle' };
+    cell.border = {
+      top: { style: 'thin' }, bottom: { style: 'thin' },
+      left: { style: 'thin' }, right: { style: 'thin' }
+    };
+  });
+  headerRow.height = 22;
+
+  let rIndex = 2;
+
+  state.places.forEach(place => {
+    if(place.clients.length === 0) return;
+
+    // place group header row (merged, plain bold, light gray fill)
+    const groupRow = ws.getRow(rIndex);
+    groupRow.getCell(1).value = place.name;
+    ws.mergeCells(rIndex, 1, rIndex, 7);
+    for(let c=1;c<=7;c++){
+      const cell = groupRow.getCell(c);
+      cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFE8E8E8' } };
+      cell.font = { bold: true, size: 12, name: 'Calibri' };
+      cell.alignment = { horizontal: 'right', vertical: 'middle', indent: 1 };
+      cell.border = {
+        top: { style: 'thin' }, bottom: { style: 'thin' },
+        left: { style: 'thin' }, right: { style: 'thin' }
+      };
+    }
+    groupRow.height = 20;
+    rIndex++;
+
+    place.clients.forEach(c => {
+      const closed = c.status === 'مغلق';
+      const paid = !closed && isPaid(c.id, currentMonth);
+      const row = ws.getRow(rIndex);
+      row.getCell(1).value = place.name;
+      row.getCell(2).value = c.name;
+      row.getCell(3).value = c.number || '';
+      row.getCell(4).value = Number(c.amount) || 0;
+      row.getCell(5).value = closed ? 'مغلق' : 'نشط';
+      row.getCell(6).value = closed ? '—' : (paid ? 'تم التحصيل' : 'لم يحصل');
+      row.getCell(7).value = c.note || '';
+
+      for(let c2=1;c2<=7;c2++){
+        const cell = row.getCell(c2);
+        cell.font = { size: 11, name: 'Calibri' };
+        cell.alignment = { horizontal: c2===2 ? 'right' : 'center', vertical: 'middle', indent: c2===2?1:0 };
+        cell.border = {
+          top: { style: 'thin' }, bottom: { style: 'thin' },
+          left: { style: 'thin' }, right: { style: 'thin' }
+        };
+      }
+      row.getCell(6).font = { bold: true, size: 11, name: 'Calibri' };
+      row.getCell(4).numFmt = '#,##0';
+
+      rIndex++;
+    });
+
+    // spacer row
+    rIndex++;
+  });
+
+  // Summary block
+  const active = allClients().filter(c => c.status === 'نشط');
+  const expected = active.reduce((s,c)=>s+Number(c.amount||0),0);
+  const paidList = active.filter(c => isPaid(c.id, currentMonth));
+  const collected = paidList.reduce((s,c)=>s+Number(c.amount||0),0);
+
+  const summaryTitle = ws.getRow(rIndex);
+  summaryTitle.getCell(1).value = 'ملخص ' + monthLabel(currentMonth);
+  ws.mergeCells(rIndex,1,rIndex,7);
+  summaryTitle.getCell(1).font = { bold:true, size:13 };
+  summaryTitle.getCell(1).fill = { type:'pattern', pattern:'solid', fgColor:{argb:'FFE8E8E8'} };
+  summaryTitle.getCell(1).alignment = { horizontal:'right', vertical:'middle', indent:1 };
+  rIndex++;
+
+  const summaryRows = [
+    ['المندوب', state.repName || '—'],
+    ['إجمالي العملاء النشطين', active.length],
+    ['المتوقع تحصيله (ج.م)', expected],
+    ['تم تحصيله (ج.م)', collected],
+    ['متبقي (ج.م)', expected - collected],
+    ['عدد من دفعوا', paidList.length + ' / ' + active.length],
+  ];
+  summaryRows.forEach(([label, val]) => {
+    const row = ws.getRow(rIndex);
+    row.getCell(1).value = label;
+    row.getCell(2).value = val;
+    ws.mergeCells(rIndex,1,rIndex,4);
+    ws.mergeCells(rIndex,5,rIndex,7);
+    row.getCell(1).font = { size:11 };
+    row.getCell(5).font = { bold:true, size:11 };
+    row.getCell(1).alignment = { horizontal:'right', indent:1 };
+    row.getCell(5).alignment = { horizontal:'right', indent:1 };
+    rIndex++;
+  });
+
+  ws.getColumn(1).hidden = false;
+  ws.views = [{ state: 'frozen', ySplit: 1, rightToLeft: true }];
+
+  const buf = await wb.xlsx.writeBuffer();
+  const filename = `تحصيل_${currentMonth}.xlsx`;
+  const blob = new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+  return { blob, filename };
+}
+
+function downloadBlob(blob, filename){
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+document.getElementById('exportBtn').addEventListener('click', async () => {
+  const { blob, filename } = await exportColoredExcel();
+  downloadBlob(blob, filename);
+  showToast('تم تصدير الملف ✓');
+});
+
+/* ---------------- WhatsApp send to manager ---------------- */
+function buildWhatsappMessage(){
+  const active = allClients().filter(c => c.status === 'نشط');
+  const expected = active.reduce((s,c)=>s+Number(c.amount||0),0);
+  const paidList = active.filter(c => isPaid(c.id, currentMonth));
+  const collected = paidList.reduce((s,c)=>s+Number(c.amount||0),0);
+  const repName = state.repName?.trim() || 'المندوب';
+  const managerName = state.managerName?.trim() || '';
+
+  return `تقرير تحصيل - فوكس بيزنيس 🦊
+${managerName ? 'إلى: ' + managerName + '\n' : ''}المندوب: ${repName}
+الشهر: ${monthLabel(currentMonth)}
+
+✅ تم تحصيله: ${collected.toLocaleString('ar-EG')} ج.م
+📋 المتوقع: ${expected.toLocaleString('ar-EG')} ج.م
+⏳ متبقي: ${(expected-collected).toLocaleString('ar-EG')} ج.م
+👥 عدد من دفعوا: ${paidList.length} / ${active.length}
+
+مرفق ملف الإكسيل بتفاصيل كل الأماكن والعملاء.`;
+}
+
+function normalizeEgyptPhone(phone){
+  let p = (phone || '').replace(/[^\d]/g, '');
+  if(p.startsWith('0')) p = p.slice(1);
+  if(!p.startsWith('20')) p = '20' + p;
+  return p;
+}
+
+document.getElementById('sendWhatsappBtn').addEventListener('click', async () => {
+  const { blob, filename } = await exportColoredExcel();
+  const message = buildWhatsappMessage();
+  const phone = normalizeEgyptPhone(state.managerPhone);
+
+  // Try native share sheet first — this is the only way a browser can actually
+  // attach the file itself to WhatsApp, and it opens the WhatsApp app directly
+  // (not the browser) when the person picks it from the share sheet.
+  try{
+    const file = new File([blob], filename, { type: blob.type });
+    if(navigator.canShare && navigator.canShare({ files: [file] })){
+      await navigator.share({ files: [file], title: 'فوكس بيزنيس', text: message });
+      showToast('تم فتح شاشة المشاركة ✓');
+      return;
+    }
+  } catch(err){
+    // user cancelled share or share failed — fall through to fallback below
+    if(err && err.name === 'AbortError') return;
+  }
+
+  // Fallback: browsers/devices without native file-sharing can't embed a file
+  // inside a WhatsApp link (WhatsApp itself doesn't support that over a URL) —
+  // so we download the file, then open the WhatsApp app itself (not the browser)
+  // directly via its app link, with the message pre-filled and ready.
+  downloadBlob(blob, filename);
+  const appUrl = `whatsapp://send?phone=${phone}&text=${encodeURIComponent(message)}`;
+  const webUrl = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+
+  let leftPage = false;
+  const onBlur = () => { leftPage = true; };
+  window.addEventListener('blur', onBlur);
+  window.location.href = appUrl;
+
+  setTimeout(() => {
+    window.removeEventListener('blur', onBlur);
+    if(!leftPage && !document.hidden){
+      // WhatsApp app isn't installed on this device — open WhatsApp Web instead
+      window.open(webUrl, '_blank');
+    }
+  }, 1200);
+
+  showToast('نزّلنا الملف — أرفقه بالدبوس 📎 في المحادثة');
+});
+
+/* ---------------- Settings modal ---------------- */
+const settingsOverlay = document.getElementById('settingsOverlay');
+document.getElementById('settingsBtn').addEventListener('click', () => {
+  document.getElementById('setRepName').value = state.repName || '';
+  document.getElementById('setManagerName').value = state.managerName || '';
+  document.getElementById('setManagerPhone').value = state.managerPhone || '';
+  settingsOverlay.classList.add('show');
+});
+document.getElementById('cancelSettingsBtn').addEventListener('click', () => settingsOverlay.classList.remove('show'));
+settingsOverlay.addEventListener('click', (e) => { if(e.target === settingsOverlay) settingsOverlay.classList.remove('show'); });
+document.getElementById('saveSettingsBtn').addEventListener('click', () => {
+  state.repName = document.getElementById('setRepName').value.trim();
+  state.managerName = document.getElementById('setManagerName').value.trim();
+  state.managerPhone = document.getElementById('setManagerPhone').value.trim();
+  saveState();
+  settingsOverlay.classList.remove('show');
+  showToast('تم حفظ الإعدادات ✓');
+});
+
+/* ---------------- init ---------------- */
+render();
+</script>
+</body>
+</html>
